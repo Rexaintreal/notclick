@@ -1,0 +1,129 @@
+/*--Variables--*/
+:root {
+  --base:     #1e1e2e;
+  --mantle:   #181825;
+  --crust:    #11111b;
+  --surface0: #313244;
+  --surface1: #45475a;
+  --overlay0: #6c7086;
+  --text:     #cdd6f4;
+  --subtext0: #a6adc8;
+  --blue:     #89b4fa;
+  --green:    #a6e3a1;
+  --red:      #f38ba8;
+  --yellow:   #f9e2af;
+  --mauve:    #cba6f7;
+  --peach:    #fab387;
+}
+
+/*--Reset--*/
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--base);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/*--WayBar--*/
+#waybar {
+    height: 36px;
+    background: var(--crust);
+    border-bottom: 1px solid var(--surface0);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    flex-shrink: 0;
+}
+
+.wb-left, .wb-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.wb-center {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--subtext0);
+}
+
+.wb-title {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.bang {
+    color: var(--mauve);
+}
+
+.wb-sep {
+    color: var(--overlay0);
+}
+
+#wb-app {
+    color: var(--blue);
+}
+
+/*--Workspace buttons--*/
+.wb-workspaces {
+    display: flex;
+    gap: 4px;
+}
+
+.ws-btn {
+    width: 26px;
+    height: 22px;
+    background: var(--surface0);
+    color: var(--subtext0);
+    border: none;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.ws-btn:hover {
+    background: var(--surface1);
+    color: var(--text);
+}
+
+.ws-btn.active {
+    background: var(--blue);
+    color: var(--base);
+    font-weight: 700;
+}
+
+.ws-btn:focus-visible {
+    outline: 2px solid var(--mauve);
+    outline-offset: 2px;
+}
+
+/*--Right widgets--*/
+.wb-right {
+    font-size: 12px;
+    color: var(--subtext0);
+}
+
+#wb-clock {
+    color: var(--text);
+    font-weight: 500;
+}
+
+/*--Desktop--*/
+#desktop {
+    flex: 1;
+    overflow: hidden;
+}
