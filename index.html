@@ -164,18 +164,44 @@
             </div>
             <!--statusline-->
             <div id="statusline">
-                <div class="stl-left">
-                    <span class="stl-mode" id="stl-mode">NORMAL</span>
-                    <span id="stl-fname">home.md</span>
-                </div>
-                <div class="stl-right">
-                    <span id="stl-lang">markdown</span>
-                    <span id="stl-pos">ln 1</span>
-                </div>
+            <div class="stl-left">
+                <span class="wst-mode" id="wst-mode">NORMAL</span>
+                <span id="stl-fname">home.md</span>
+            </div>
+            <div class="stl-right">
+                <span id="wst-lang">markdown</span>
+                <span id="wst-pos">ln 1</span>
+            </div>
+            </div>
+        </div>
+    </div>
+    <div id="toast" class="hide"><span id="toast-ws">page</span></div>
+    <!--ROFI Launcher-->
+    <div id="rofi" role="dialog" aria-modal="true" aria-label="Page launcher">
+        <div id="rofi-box">
+            <input id="rofi-input" type="text" placeholder="search pages..." autocomplete="off" spellcheck="false">
+            <div id="rofi-list" role="listbox">
+            <div class="rofi-item" data-ws="0" role="option" aria-selected="true">
+                <span class="rofi-num">1</span><span class="rofi-name">Home</span><span class="rofi-file">home.md</span>
+            </div>
+            <div class="rofi-item" data-ws="1" role="option" aria-selected="false">
+                <span class="rofi-num">2</span><span class="rofi-name">Gallery</span><span class="rofi-file">gallery.md</span>
+            </div>
+            <div class="rofi-item" data-ws="2" role="option" aria-selected="false">
+                <span class="rofi-num">3</span><span class="rofi-name">Prizes</span><span class="rofi-file">prizes.md</span>
+            </div>
+            <div class="rofi-item" data-ws="3" role="option" aria-selected="false">
+                <span class="rofi-num">4</span><span class="rofi-name">Rules</span><span class="rofi-file">rules.md</span>
+            </div>
+            <div class="rofi-item" data-ws="4" role="option" aria-selected="false">
+                <span class="rofi-num">5</span><span class="rofi-name">FAQ</span><span class="rofi-file">faq.md</span>
+            </div>
+            <div class="rofi-item" data-ws="5" role="option" aria-selected="false">
+                <span class="rofi-num">6</span><span class="rofi-name">Submit</span><span class="rofi-file">submit.sh</span>
+            </div>
             </div>
         </div>
     </div>
     <script src="static/js/main.js"></script>
-    <div id="toast" class="hide">page</div>
 </body>
 </html>
