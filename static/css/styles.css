@@ -127,3 +127,93 @@ body {
     flex: 1;
     overflow: hidden;
 }
+
+/*--Window--*/
+#win {
+    margin: 20px auto;
+    width: min(860px, 94vw);
+    height: calc(100vh - 36px - 40px);
+    background: var(--mantle);
+    border: 1px solid var(--surface0);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/*--Titlebar--*/
+#titlebar {
+    height: 38px;
+    background: var(--crust);
+    border-bottom: 1px solid var(--surface0);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    flex-shrink: 0;
+}
+
+.tl-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.dot.red { background: var(--red); }
+.dot.yellow { background: var(--yellow); }
+.dot.green { background: var(--green); }
+
+#tl-fname {
+    font-size: 13px;
+    color: var(--subtext0);
+}
+
+#tl-fname span {
+    color: var(--overlay0);
+}
+
+/*--Win Body--*/
+#win-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 32px 40px;
+    scroll-behavior: smooth;
+}
+
+#win-body::-webkit-scrollbar       { width: 6px; }
+#win-body::-webkit-scrollbar-track { background: transparent; }
+#win-body::-webkit-scrollbar-thumb { background: var(--surface1); border-radius: 3px; }
+
+/*--Status Link--*/
+#statusline {
+    height: 26px;
+    background: var(--crust);
+    border-top: 1px solid var(--surface0);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    font-size: 12px;
+    color: var(--subtext0);
+    flex-shrink: 0;
+}
+
+.stl-left, .stl-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.stl-mode {
+    background: var(--blue);
+    color: var(--base);
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+}

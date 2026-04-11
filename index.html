@@ -33,7 +33,35 @@
         </div>
     </div>
 
-    <div id="desktop"></div>
+    <div id="desktop">
+        <!--Window-->
+        <div id="win">
+            <!--titlebar-->
+            <div id="titlebar">
+                <div class="tl-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <div id="tl-fname">home.md <span>- !click</span></div>
+            </div>
+            <!--scrollable content-->
+            <div id="win-body">
+                <!--pages go here-->
+            </div>
+            <!--statusline-->
+            <div id="statusline">
+                <div class="stl-left">
+                    <span class="stl-mode" id="stl-mode">NORMAL</span>
+                    <span id="stl-fname">home.md</span>
+                </div>
+                <div class="stl-right">
+                    <span id="stl-lang">markdown</span>
+                    <span id="stl-pos">ln 1</span>
+                </div>
+            </div>
+        </div>
+    </div>
     <script src="static/js/main.js"></script>
 </body>
 </html>
