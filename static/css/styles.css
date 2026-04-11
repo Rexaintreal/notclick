@@ -217,3 +217,243 @@ body {
     border-radius: 3px;
     font-size: 11px;
 }
+
+/*--Pages--*/
+.page {
+    display: none;
+}
+.page.active {
+    display: block;
+}
+
+.pg-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--mauve);
+    margin-bottom: 6px;
+}
+
+.pg-sub {
+    color: var(--subtext0);
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.section {
+    margin-bottom: 28px;
+}
+
+.section h2 {
+    color: var(--blue);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.section p {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.h1 {
+    color: var(--mauve);
+}
+
+.h1-green {
+    color: var(--green);
+}
+
+.dim {
+    color: var(--overlay0);
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+/*--KeyBoard Grid--*/
+.kbd-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.kbd-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--subtext0);
+}
+
+kbd {
+    background: var(--surface0);
+    border: 1px solid var(--surface1);
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+}
+
+/*--Prizes--*/
+.prize-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--surface0);
+    font-size: 13px;
+}
+
+.prize-tier {
+    min-width: 120px;
+    font-weight: 600;
+}
+
+.prize-item {
+    color: var(--subtext0);
+}
+
+/*--Rules--*/
+.rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rule-item {
+    display: flex;
+    gap: 14px;
+    font-size: 13px;
+    align-items: flex-start;
+}
+
+.rule-num {
+    color: var(--mauve);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/*--FAQ--*/
+.faq-item {
+    border-bottom: 1px solid var(--surface0);
+}
+
+.faq-q {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 12px 0;
+    cursor: pointer;
+}
+
+.faq-q:focus-visible {
+    outline: 2px solid var(--mauve);
+    outline-offset: 2px;
+}
+
+.faq-a {
+    display: none;
+    color: var(--subtext0);
+    font-size: 13px;
+    line-height: 1.7;
+    padding-bottom: 12px;
+}
+
+.faq-item.open .faq-a {
+    display: block;
+}
+
+/*--Checklist--*/
+.checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chk-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.chk-item input {
+    accent-color: var(--mauve);
+    width: 14px;
+    height: 14px;
+}
+
+/*--submit btn--*/
+.submit-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 10px 20px;
+    background-color: var(--mauve);
+    color: var(--base);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.submit-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/*--Gallery--*/
+.gallery-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+    gap: 16px; 
+    margin-top: 16px; 
+}
+
+.gallery-card {
+  background: var(--surface0);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 13px;
+}
+
+.gc-top { 
+    height: 100px; 
+    background: var(--surface1); 
+    opacity: 0.4; 
+}
+
+.gc-name { 
+    padding: 10px 12px 2px; 
+    color: var(--text); 
+}
+
+.gc-meta { 
+    padding: 0 12px 10px; 
+    color: var(--overlay0); 
+    font-size: 12px; 
+}
+
+/*--toast--
+*/
+#toast {
+  position: fixed;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface0);
+  border: 1px solid var(--surface1);
+  color: var(--text);
+  font-size: 13px;
+  padding: 6px 16px;
+  border-radius: 6px;
+  opacity: 1;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+#toast.hide { opacity: 0; }
