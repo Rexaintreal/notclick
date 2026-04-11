@@ -47,7 +47,120 @@
             </div>
             <!--scrollable content-->
             <div id="win-body">
-                <!--pages go here-->
+                <!--Page 1: HOME-->
+                <div class="page active" id="page-0">
+                    <h1 class="pg-title"><span class="bang">!</span>click</h1>
+                    <p class="pg-sub">Build websites that work without a mouse</p>
+                    <div class="section">
+                        <h2># what is this</h2>
+                          <p>Most beginner web projects fall apart the moment you take the mouse away. Buttons you can't tab to, modals with no escape, forms you can't submit with Enter. <span class="hl">!click</span> is a YSWS where teenagers build keyboard-first websites and actually feel what accessible development means.</p>
+                    </div>
+                    <div class="section">
+                        <h2># what you build</h2>
+                        <p>Any website (a tool, a game, a widget etc) where <span class="h1-green">every interaction works via keyboard</span>. Ship it on GitHub Pages or Vercel with open source code.</p>
+                    </div>
+                    <div class="section">
+                        <h2># navigate this site</h2>
+                        <div class="kbd-grid">
+                            <div class="kbd-row"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd><kbd>5</kbd><kbd>6</kbd> <span>switch pages</span></div>
+                            <div class="kbd-row"><kbd>j</kbd> / <kbd>k</kbd> <span>scroll down / up</span></div>
+                            <div class="kbd-row"><kbd>g</kbd> / <kbd>G</kbd> <span>top / bottom</span></div>
+                            <div class="kbd-row"><kbd>?</kbd> <span>open launcher</span></div>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 2: Gallery-->
+                <div class="page" id="page-1">
+                    <h1 class="pg-title"># gallery</h1>
+                    <p class="pg-sub">submitted projects from participants</p>
+                    <div class="section">
+                        <p class="dim">no projects yet, yours could be first :3</p>
+                        <div class="gallery-grid">
+                            <div class="gallery-card placeholder">
+                                <div class="gc-top"></div>
+                                <div class="gc-name">your project here</div>
+                                <div class="gc-meta">??? hrs · keyboard-first</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!---Page 3: Prizes-->
+                <div class="page" id="page-2">
+                    <h1 class="pg-title"># prizes</h1>
+                    <p class="pg-sub">rewards via Amazon delivery or equivalent grant</p>
+                    <div class="section">
+                        <div class="prize-row">
+                            <span class="prize-tier">2-3 hrs</span>
+                            <span class="prize-item">keycap stickers + keycap puller</span>
+                        </div>
+                        <div class="prize-row">
+                            <span class="prize-tier hl-green">3-5 hrs</span>
+                            <span class="prize-item">keyboard-cover + cleaning kit</span>
+                        </div>
+                        <div class="prize-row">
+                            <span class="prize-tier h1">>5 hrs or Gestures (Optional)</span>
+                            <span class="prize-item">keyboard grant</span>
+                        </div>
+                    </div>
+                    <div class="section">
+                        <h2># budget</h2>
+                        <p>The rewards are based on the $5 per hour rate spent coding on shipped projects. Time tracked via <span class="hl-green">Hackatime</span> and Journaling in rare cases (not more than 30% time) example: art</p>
+                    </div>
+                </div>
+                <!--Page 4: RULES-->
+                <div class="page" id="page-3">
+                    <h1 class="pg-title"># rules</h1>
+                    <p class="pg-sub">keep it simple, keep it real :3</p>
+                    <div class="section">
+                        <div class="rule-list">
+                            <div class="rule-item"><span class="rule-num">01</span><span>you must be 18 or under</span></div>
+                            <div class="rule-item"><span class="rule-num">02</span><span>project must be deployed publicly (GitHub Pages / Vercel etc)</span></div>
+                            <div class="rule-item"><span class="rule-num">03</span><span>code must be open source on GitHub</span></div>
+                            <div class="rule-item"><span class="rule-num">04</span><span>at least one interactive feature fully keyboard-navigable</span></div>
+                            <div class="rule-item"><span class="rule-num">05</span><span>pass the checklist: every menu, modal, and form works without mouse</span></div>
+                            <div class="rule-item"><span class="rule-num">06</span><span>track time via Hackatime or build log journal</span></div>
+                            <div class="rule-item"><span class="rule-num">07</span><span>frequent commits encouraged for verification</span></div>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 5: FAQ-->
+                <div class="page" id="page-4">
+                    <h1 class="pg-title"># faq</h1>
+                    <p class="pg-sub">common questions</p>
+                    <div class="section">
+                        <div class="faq-item">
+                            <button class="faq-q" aria-expanded="false">what counts as keyboard-first?</button>
+                            <div class="faq-a">Every interactive element buttons, menus, modals, forms must be reachable and usable with Tab, Enter, Escape, and arrow keys. Focus indicators must be visible.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-q" aria-expanded="false">How do we track non-coding time?</button>
+                            <div class="faq-a">Write a short build log a few journal entries describing what you worked on and when. Submit it alongside your GitHub repo link. ex a build.md/journal.md with timestamps and screenshots of any work that can't be tracked using hackcatime ex art work (research time not included)</div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-q" aria-expanded="false">can I do gesture controls too?</button>
+                            <div class="faq-a">Yes! Projects that add swipe, pinch, or touch navigation on top of keyboard support are eligible for higher reward tiers.</div>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 6: SUBMIT-->
+                <div class="page" id="page-5">
+                    <h1 class="pg-title"># submit</h1>
+                    <p class="pg-sub">checklist before you ship</p>
+                    <div class="section">
+                        <div class="checklist">
+                            <label class="chk-item"><input type="checkbox" tabindex="0"> project is deployed and publicly accessible</label>
+                            <label class="chk-item"><input type="checkbox" tabindex="0"> code is on GitHub (open source)</label>
+                            <label class="chk-item"><input type="checkbox" tabindex="0"> every menu can be opened via keyboard</label>
+                            <label class="chk-item"><input type="checkbox" tabindex="0"> every modal can be closed via Escape</label>
+                            <label class="chk-item"><input type="checkbox" tabindex="0"> every form can be submitted via Enter</label>
+                            <label class="chk-item"><input type="checkbox" tabindex="0"> focus indicators are visible throughout</label>
+                            <label class="chk-item"><input type="checkbox" tabindex="0"> time tracked via Hackatime or build log</label>
+                        </div>
+                    </div>
+                    <div class="section">
+                        <a href="https://forms.fillout.com/t/grAPwAo8sVus/" class="submit-btn" target="_blank">submit your project -></a>
+                    </div>
+                </div>
             </div>
             <!--statusline-->
             <div id="statusline">
