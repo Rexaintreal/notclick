@@ -1,207 +1,483 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8"> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>!Click</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="static/css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>!Click</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/styles.css">
 </head>
 <body>
-    <!--WayBar-->
-    <div id="waybar">
-        <div class="wb-left">
-            <div class="wb-workspaces" role="tablist" aria-label="Workspaces">
-                <button class="ws-btn active" data-ws="0" role="tab" aria-selected="true"  tabindex="0">1</button>
-                <button class="ws-btn"        data-ws="1" role="tab" aria-selected="false" tabindex="-1">2</button>
-                <button class="ws-btn"        data-ws="2" role="tab" aria-selected="false" tabindex="-1">3</button>
-                <button class="ws-btn"        data-ws="3" role="tab" aria-selected="false" tabindex="-1">4</button>
-                <button class="ws-btn"        data-ws="4" role="tab" aria-selected="false" tabindex="-1">5</button>
-                <button class="ws-btn"        data-ws="5" role="tab" aria-selected="false" tabindex="-1">6</button>
-            </div>
-        </div>
-        <div class="wb-center">
-            <span class="wb-title"><span class="bang">!</span>click</span>
-            <span class="wb-sep">—</span>
-            <span id="wb-app">home.md</span>
-        </div>
-        <div class="wb-right">
-            <span id="wb-vol">vol <span id="wb-vol-pct">80</span>%</span>
-            <span id="wb-bat">bat <span id="wb-bat-pct">--</span>%</span>
-            <span id="wb-clock">00:00</span>
-        </div>
+
+  <!-- WALLPAPER BACKGROUND -->
+  <div id="bg">
+    <div class="bg-layer" id="bg-a"></div>
+    <div class="bg-layer" id="bg-b"></div>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <!-- WAYBAR -->
+  <div id="waybar" role="banner" aria-label="System bar">
+
+    <div class="wb-left">
+      <svg class="wb-arch" viewBox="0 0 24 24" fill="none" aria-label="Arch Linux">
+        <path d="M12 2L4 20h2.4l2-4.5h7.2l2 4.5H20L12 2zm0 4.8l2.7 6.1H9.3L12 6.8z" fill="#1793d1"/>
+      </svg>
+
+      <div class="wb-workspaces" role="tablist" aria-label="Workspaces">
+        <button class="ws-btn active" data-ws="0" role="tab" aria-selected="true"  aria-label="Workspace 1: Home" tabindex="0">1</button>
+        <button class="ws-btn" data-ws="1" role="tab" aria-selected="false" aria-label="Workspace 2: Gallery" tabindex="-1">2</button>
+        <button class="ws-btn" data-ws="2" role="tab" aria-selected="false" aria-label="Workspace 3: Examples" tabindex="-1">3</button>
+        <button class="ws-btn" data-ws="3" role="tab" aria-selected="false" aria-label="Workspace 4: Prizes" tabindex="-1">4</button>
+        <button class="ws-btn" data-ws="4" role="tab" aria-selected="false" aria-label="Workspace 5: Rules" tabindex="-1">5</button>
+        <button class="ws-btn" data-ws="5" role="tab" aria-selected="false" aria-label="Workspace 6: FAQ" tabindex="-1">6</button>
+        <button class="ws-btn" data-ws="6" role="tab" aria-selected="false" aria-label="Workspace 7: Submit" tabindex="-1">7</button>
+      </div>
     </div>
 
-    <div id="desktop">
-        <!--Window-->
-        <div id="win">
-            <!--titlebar-->
-            <div id="titlebar">
-                <div class="tl-dots">
-                    <span class="dot red"></span>
-                    <span class="dot yellow"></span>
-                    <span class="dot green"></span>
-                </div>
-                <div id="tl-fname">home.md <span>- !click</span></div>
-            </div>
-            <!--scrollable content-->
-            <div id="win-body">
-                <!--Page 1: HOME-->
-                <div class="page active" id="page-0">
-                    <h1 class="pg-title"><span class="bang">!</span>click</h1>
-                    <p class="pg-sub">Build websites that work without a mouse</p>
-                    <div class="section">
-                        <h2># what is this</h2>
-                          <p>Most beginner web projects fall apart the moment you take the mouse away. Buttons you can't tab to, modals with no escape, forms you can't submit with Enter. <span class="hl">!click</span> is a YSWS where teenagers build keyboard-first websites and actually feel what accessible development means.</p>
-                    </div>
-                    <div class="section">
-                        <h2># what you build</h2>
-                        <p>Any website (a tool, a game, a widget etc) where <span class="h1-green">every interaction works via keyboard</span>. Ship it on GitHub Pages or Vercel with open source code.</p>
-                    </div>
-                    <div class="section">
-                        <h2># navigate this site</h2>
-                        <div class="kbd-grid">
-                            <div class="kbd-row"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd><kbd>5</kbd><kbd>6</kbd> <span>switch pages</span></div>
-                            <div class="kbd-row"><kbd>j</kbd> / <kbd>k</kbd> <span>scroll down / up</span></div>
-                            <div class="kbd-row"><kbd>g</kbd> / <kbd>G</kbd> <span>top / bottom</span></div>
-                            <div class="kbd-row"><kbd>?</kbd> <span>open launcher</span></div>
-                        </div>
-                    </div>
-                </div>
-                <!--Page 2: Gallery-->
-                <div class="page" id="page-1">
-                    <h1 class="pg-title"># gallery</h1>
-                    <p class="pg-sub">submitted projects from participants</p>
-                    <div class="section">
-                        <p class="dim">no projects yet, yours could be first :3</p>
-                        <div class="gallery-grid">
-                            <div class="gallery-card placeholder">
-                                <div class="gc-top"></div>
-                                <div class="gc-name">your project here</div>
-                                <div class="gc-meta">??? hrs · keyboard-first</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!---Page 3: Prizes-->
-                <div class="page" id="page-2">
-                    <h1 class="pg-title"># prizes</h1>
-                    <p class="pg-sub">rewards via Amazon delivery or equivalent grant</p>
-                    <div class="section">
-                        <div class="prize-row">
-                            <span class="prize-tier">2-3 hrs</span>
-                            <span class="prize-item">keycap stickers + keycap puller</span>
-                        </div>
-                        <div class="prize-row">
-                            <span class="prize-tier hl-green">3-5 hrs</span>
-                            <span class="prize-item">keyboard-cover + cleaning kit</span>
-                        </div>
-                        <div class="prize-row">
-                            <span class="prize-tier h1">>5 hrs or Gestures (Optional)</span>
-                            <span class="prize-item">keyboard grant</span>
-                        </div>
-                    </div>
-                    <div class="section">
-                        <h2># budget</h2>
-                        <p>The rewards are based on the $5 per hour rate spent coding on shipped projects. Time tracked via <span class="hl-green">Hackatime</span> and Journaling in rare cases (not more than 30% time) example: art</p>
-                    </div>
-                </div>
-                <!--Page 4: RULES-->
-                <div class="page" id="page-3">
-                    <h1 class="pg-title"># rules</h1>
-                    <p class="pg-sub">keep it simple, keep it real :3</p>
-                    <div class="section">
-                        <div class="rule-list">
-                            <div class="rule-item"><span class="rule-num">01</span><span>you must be 18 or under</span></div>
-                            <div class="rule-item"><span class="rule-num">02</span><span>project must be deployed publicly (GitHub Pages / Vercel etc)</span></div>
-                            <div class="rule-item"><span class="rule-num">03</span><span>code must be open source on GitHub</span></div>
-                            <div class="rule-item"><span class="rule-num">04</span><span>at least one interactive feature fully keyboard-navigable</span></div>
-                            <div class="rule-item"><span class="rule-num">05</span><span>pass the checklist: every menu, modal, and form works without mouse</span></div>
-                            <div class="rule-item"><span class="rule-num">06</span><span>track time via Hackatime or build log journal</span></div>
-                            <div class="rule-item"><span class="rule-num">07</span><span>frequent commits encouraged for verification</span></div>
-                        </div>
-                    </div>
-                </div>
-                <!--Page 5: FAQ-->
-                <div class="page" id="page-4">
-                    <h1 class="pg-title"># faq</h1>
-                    <p class="pg-sub">common questions</p>
-                    <div class="section">
-                        <div class="faq-item">
-                            <button class="faq-q" aria-expanded="false">what counts as keyboard-first?</button>
-                            <div class="faq-a">Every interactive element buttons, menus, modals, forms must be reachable and usable with Tab, Enter, Escape, and arrow keys. Focus indicators must be visible.</div>
-                        </div>
-                        <div class="faq-item">
-                            <button class="faq-q" aria-expanded="false">How do we track non-coding time?</button>
-                            <div class="faq-a">Write a short build log a few journal entries describing what you worked on and when. Submit it alongside your GitHub repo link. ex a build.md/journal.md with timestamps and screenshots of any work that can't be tracked using hackcatime ex art work (research time not included)</div>
-                        </div>
-                        <div class="faq-item">
-                            <button class="faq-q" aria-expanded="false">can I do gesture controls too?</button>
-                            <div class="faq-a">Yes! Projects that add swipe, pinch, or touch navigation on top of keyboard support are eligible for higher reward tiers.</div>
-                        </div>
-                    </div>
-                </div>
-                <!--Page 6: SUBMIT-->
-                <div class="page" id="page-5">
-                    <h1 class="pg-title"># submit</h1>
-                    <p class="pg-sub">checklist before you ship</p>
-                    <div class="section">
-                        <div class="checklist">
-                            <label class="chk-item"><input type="checkbox" tabindex="0"> project is deployed and publicly accessible</label>
-                            <label class="chk-item"><input type="checkbox" tabindex="0"> code is on GitHub (open source)</label>
-                            <label class="chk-item"><input type="checkbox" tabindex="0"> every menu can be opened via keyboard</label>
-                            <label class="chk-item"><input type="checkbox" tabindex="0"> every modal can be closed via Escape</label>
-                            <label class="chk-item"><input type="checkbox" tabindex="0"> every form can be submitted via Enter</label>
-                            <label class="chk-item"><input type="checkbox" tabindex="0"> focus indicators are visible throughout</label>
-                            <label class="chk-item"><input type="checkbox" tabindex="0"> time tracked via Hackatime or build log</label>
-                        </div>
-                    </div>
-                    <div class="section">
-                        <a href="https://forms.fillout.com/t/grAPwAo8sVus/" class="submit-btn" target="_blank">submit your project -></a>
-                    </div>
-                </div>
-            </div>
-            <!--statusline-->
-            <div id="statusline">
-            <div class="stl-left">
-                <span class="wst-mode" id="wst-mode">NORMAL</span>
-                <span id="stl-fname">home.md</span>
-            </div>
-            <div class="stl-right">
-                <span id="wst-lang">markdown</span>
-                <span id="wst-pos">ln 1</span>
-            </div>
-            </div>
-        </div>
+    <div class="wb-center" aria-hidden="true">
+      <span class="wb-title"><span class="bang">!</span><span class="word">click</span></span>
+      <span class="wb-sep">—</span>
+      <span class="wb-app-name" id="wb-app">home.md</span>
     </div>
-    <div id="toast" class="hide"><span id="toast-ws">page</span></div>
-    <!--ROFI Launcher-->
-    <div id="rofi" role="dialog" aria-modal="true" aria-label="Page launcher">
-        <div id="rofi-box">
-            <input id="rofi-input" type="text" placeholder="search pages..." autocomplete="off" spellcheck="false">
-            <div id="rofi-list" role="listbox">
-            <div class="rofi-item" data-ws="0" role="option" aria-selected="true">
-                <span class="rofi-num">1</span><span class="rofi-name">Home</span><span class="rofi-file">home.md</span>
-            </div>
-            <div class="rofi-item" data-ws="1" role="option" aria-selected="false">
-                <span class="rofi-num">2</span><span class="rofi-name">Gallery</span><span class="rofi-file">gallery.md</span>
-            </div>
-            <div class="rofi-item" data-ws="2" role="option" aria-selected="false">
-                <span class="rofi-num">3</span><span class="rofi-name">Prizes</span><span class="rofi-file">prizes.md</span>
-            </div>
-            <div class="rofi-item" data-ws="3" role="option" aria-selected="false">
-                <span class="rofi-num">4</span><span class="rofi-name">Rules</span><span class="rofi-file">rules.md</span>
-            </div>
-            <div class="rofi-item" data-ws="4" role="option" aria-selected="false">
-                <span class="rofi-num">5</span><span class="rofi-name">FAQ</span><span class="rofi-file">faq.md</span>
-            </div>
-            <div class="rofi-item" data-ws="5" role="option" aria-selected="false">
-                <span class="rofi-num">6</span><span class="rofi-name">Submit</span><span class="rofi-file">submit.sh</span>
-            </div>
-            </div>
-        </div>
+
+    <div class="wb-right" aria-hidden="true">
+      <!-- wallpaper cycle button -->
+      <button class="wb-widget wb-bg-btn" id="wb-bg-btn" title="cycle wallpaper" tabindex="-1" aria-label="Cycle wallpaper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <path d="M3 15l5-5 4 4 3-3 6 6"/>
+          <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+        </svg>
+      </button>
+      <!-- network -->
+      <div class="wb-widget">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+          <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+          <circle cx="12" cy="20" r="1" fill="currentColor"/>
+        </svg>
+      </div>
+      <!-- volume -->
+      <div class="wb-widget" id="wb-vol-widget" title="Shift+Up/Down to adjust">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <span id="wb-vol-pct">80</span>%
+      </div>
+      <!-- battery -->
+      <div class="wb-widget" id="wb-bat-widget">
+        <svg id="wb-bat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="18" height="11" rx="2"/>
+          <path d="M22 11v3" stroke-linecap="round" stroke-width="2.5"/>
+          <rect x="4" y="9" width="11" height="7" rx="1" fill="currentColor" opacity=".3"/>
+        </svg>
+        <span id="wb-bat-pct">--</span>%
+      </div>
+      <!-- clock -->
+      <div class="wb-clock" id="wb-clock">00:00</div>
     </div>
-    <script src="static/js/main.js"></script>
+
+  </div>
+
+  <!-- DESKTOP -->
+  <div id="desktop">
+    <div id="win" role="main">
+
+      <!-- TITLEBAR -->
+      <div id="titlebar" aria-hidden="true">
+        <div class="tl-traffic">
+          <button class="tl-dot close" aria-label="Close"    tabindex="-1"></button>
+          <button class="tl-dot min"   aria-label="Minimize" tabindex="-1"></button>
+          <button class="tl-dot max"   aria-label="Maximize" tabindex="-1"></button>
+        </div>
+        <div class="tl-divider"></div>
+        <svg class="tl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14,2 14,8 20,8"/>
+        </svg>
+        <span class="tl-filename" id="tl-fname">home.md <span>— !click</span></span>
+        <div class="tl-hints">
+          <span class="tl-key">1–7</span>
+          <span class="tl-key">Tab</span>
+          <span class="tl-key">?</span>
+        </div>
+      </div>
+
+      <!-- PAGES -->
+      <div id="win-body" tabindex="-1">
+
+        <!-- PAGE 0 : HOME -->
+        <div class="page active" id="pg-0">
+          <div class="page-inner">
+            <p class="page-tag">ysws · hack club</p>
+            <h1 class="pg-h1"><span class="c-peach">!</span><span class="c-mauve">click</span></h1>
+            <p class="pg-p" style="font-size:16px;max-width:520px">Build websites that work <b>without a mouse.</b> Ship something real, earn real rewards, and learn what accessible development actually feels like.</p>
+            <div class="bl"></div>
+            <div class="key-row">
+              <div class="key-pill"><kbd>Tab</kbd> navigate</div>
+              <div class="key-pill"><kbd>Enter</kbd> confirm</div>
+              <div class="key-pill"><kbd>Esc</kbd> close</div>
+              <div class="key-pill"><kbd>1–7</kbd> workspace</div>
+              <div class="key-pill"><kbd>j / k</kbd> scroll</div>
+              <div class="key-pill"><kbd>?</kbd> launcher</div>
+            </div>
+            <hr class="pg-hr">
+            <div class="stat-row">
+              <div class="stat-cell">
+                <div class="stat-n">3–5</div>
+                <div class="stat-l">hours to ship on average</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-n">13 to 18</div>
+                <div class="stat-l">open to teens</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-n" style="color:var(--green)">$5/hr</div>
+                <div class="stat-l">reward rate</div>
+              </div>
+            </div>
+            <div class="bl"></div>
+            <h2 class="pg-h2">What you build</h2>
+            <p class="pg-p">Any website (a tool, a game, a widget) where every interaction works without a mouse. Deploy it publicly via GitHub Pages or Vercel etc, open source it, and include at least one keyboard-interactive feature.</p>
+            <p class="pg-p">Projects with <b>gesture controls</b> (swipe, pinch, touch navigation) unlock higher reward tiers. Most projects take 3–5 hours.</p>
+            <div class="code-blk">
+              <div><span class="kw">local</span> requirements = {</div>
+              <div>&nbsp;&nbsp;keyboard_nav <span class="kw">=</span> <span class="kw">true</span>,<span class="cm">      -- required</span></div>
+              <div>&nbsp;&nbsp;deployed     <span class="kw">=</span> <span class="str">"public"</span>,<span class="cm">   -- github pages / vercel (must be live)</span></div>
+              <div>&nbsp;&nbsp;open_source  <span class="kw">=</span> <span class="kw">true</span>,<span class="cm">      -- public repo</span></div>
+              <div>&nbsp;&nbsp;gesture_ctrl <span class="kw">=</span> <span class="str">"optional"</span>,<span class="cm">  -- unlocks higher tier</span></div>
+              <div>}</div>
+            </div>
+            <button class="submit-btn" id="home-submit-btn">:submit → workspace 7</button>
+          </div>
+        </div>
+        <div class="page" id="pg-1">
+          <div class="page-inner">
+            <p class="page-tag">submitted projects</p>
+            <h1 class="pg-h1"><span class="c-blue">Gallery</span></h1>
+            <p class="pg-p">Projects submitted by !click participants. Every one works entirely without a mouse.</p>
+            <p class="dim">No projects yet — yours could be first :3</p>
+            <div class="gallery">
+              <div class="proj placeholder">
+                <div class="proj-img" style="background:var(--surface0);opacity:.5"></div>
+                <div class="proj-info">
+                  <div class="proj-name">your project here</div>
+                  <div class="proj-meta">??? hrs · keyboard-first</div>
+                  <div class="proj-tags"><span class="ptag">pending</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="page" id="pg-2">
+          <div class="page-inner">
+            <p class="page-tag">keyboard-first inspiration</p>
+            <h1 class="pg-h1"><span class="c-blue">Examples</span></h1>
+            <p class="pg-p">Real keyboard-first websites that show what's possible every one works entirely without a mouse.</p>
+            <div class="gallery">
+
+              <a href="https://monkeytype.com" target="_blank" rel="noopener" class="proj" tabindex="0">
+                <div class="proj-img" style="background:#111118">
+                  <img class="proj-screenshot" src="static/assets/screenshots/monkeytype.png" alt="Monkeytype">
+                </div>
+                <div class="proj-info">
+                  <div class="proj-name">Monkeytype</div>
+                  <div class="proj-meta">monkeytype.com · typing test</div>
+                  <div class="proj-tags"><span class="ptag ptag-k">keyboard</span><span class="ptag">util</span></div>
+                </div>
+              </a>
+
+              <a href="https://vim-adventures.com" target="_blank" rel="noopener" class="proj" tabindex="0">
+                <div class="proj-img" style="background:#0d1a0f">
+                  <img class="proj-screenshot" src="static/assets/screenshots/vim-adventures.png" alt="Vim Adventures">
+                </div>
+                <div class="proj-info">
+                  <div class="proj-name">Vim Adventures</div>
+                  <div class="proj-meta">vim-adventures.com · learn vim by playing</div>
+                  <div class="proj-tags"><span class="ptag ptag-k">keyboard</span><span class="ptag">game</span></div>
+                </div>
+              </a>
+
+              <a href="https://play2048.co" target="_blank" rel="noopener" class="proj" tabindex="0">
+                <div class="proj-img" style="background:#1a140a">
+                  <img class="proj-screenshot" src="static/assets/screenshots/2048.png" alt="2048">
+                </div>
+                <div class="proj-info">
+                  <div class="proj-name">2048</div>
+                  <div class="proj-meta">play2048.co · arrow-key puzzle game</div>
+                  <div class="proj-tags"><span class="ptag ptag-k">keyboard</span><span class="ptag ptag-g">gesture</span></div>
+                </div>
+              </a>
+
+              <a href="https://typeracer.com" target="_blank" rel="noopener" class="proj" tabindex="0">
+                <div class="proj-img" style="background:#0f101a">
+                  <img class="proj-screenshot" src="static/assets/screenshots/typeracer.png" alt="TypeRacer">
+                </div>
+                <div class="proj-info">
+                  <div class="proj-name">TypeRacer</div>
+                  <div class="proj-meta">typeracer.com · multiplayer typing race</div>
+                  <div class="proj-tags"><span class="ptag ptag-k">keyboard</span><span class="ptag">game</span></div>
+                </div>
+              </a>
+
+              <a href="https://keybr.com" target="_blank" rel="noopener" class="proj" tabindex="0">
+                <div class="proj-img" style="background:#0e1219">
+                  <img class="proj-screenshot" src="static/assets/screenshots/keybr.png" alt="Keybr">
+                </div>
+                <div class="proj-info">
+                  <div class="proj-name">Keybr</div>
+                  <div class="proj-meta">keybr.com · adaptive typing trainer</div>
+                  <div class="proj-tags"><span class="ptag ptag-k">keyboard</span><span class="ptag">util</span></div>
+                </div>
+              </a>
+
+              <a href="https://excalidraw.com" target="_blank" rel="noopener" class="proj" tabindex="0">
+                <div class="proj-img" style="background:#12100f">
+                  <img class="proj-screenshot" src="static/assets/screenshots/excalidraw.png" alt="Excalidraw">
+                </div>
+                <div class="proj-info">
+                  <div class="proj-name">Excalidraw</div>
+                  <div class="proj-meta">excalidraw.com · keyboard-shortcut canvas</div>
+                  <div class="proj-tags"><span class="ptag ptag-k">keyboard</span><span class="ptag">art</span></div>
+                </div>
+              </a>
+
+            </div>
+            <p class="pg-p" style="font-size:12px;color:var(--overlay0);margin-top:.5rem">
+              Want your project in the gallery? <a href="#" id="examples-submit-link">submit yours →</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- PAGE 3 : PRIZES -->
+        <div class="page" id="pg-3">
+          <div class="page-inner">
+            <p class="page-tag">reward tiers</p>
+            <h1 class="pg-h1">What you <span class="c-mauve">earn</span></h1>
+            <p class="pg-p">Rewards via Ecommerce (ex. Amazon delivery) or equivalent grant.</p>
+
+            <div class="section">
+              <div class="prize-row">
+                <span class="prize-tier">2–3 hrs</span>
+                <span class="prize-item">keycap stickers + keycap puller</span>
+              </div>
+              <div class="prize-row">
+                <span class="prize-tier hl-green">3–5 hrs</span>
+                <span class="prize-item">keyboard cover + cleaning kit</span>
+              </div>
+              <div class="prize-row">
+                <span class="prize-tier h1-mauve">&gt;5 hrs &nbsp;<span style="color:var(--overlay0);font-weight:400">or</span>&nbsp; Gestures (Optional)</span>
+                <span class="prize-item">keyboard grant</span>
+              </div>
+            </div>
+
+            <div class="section">
+              <h2 class="pg-h2"># budget</h2>
+              <p class="pg-p">
+                The rewards are based on the $5 per hour rate spent coding on shipped projects.
+                Time tracked via <span class="hl-green">Hackatime</span>.
+                Journaling is <b>only allowed for art/design work</b> and cannot exceed <b>30%</b> of your total time.
+                Art time must be documented in a <code>build/journal.md</code> file with screenshots and timestamps.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PAGE 4 : RULES -->
+        <div class="page" id="pg-4">
+          <div class="page-inner">
+            <p class="page-tag">requirements</p>
+            <h1 class="pg-h1">How it <span class="c-blue">works</span></h1>
+
+            <div class="rules-cols">
+              <div>
+                <h3 class="pg-h3">What to build</h3>
+                <ul class="rule-ul">
+                  <li>Any website tool, game, widget</li>
+                  <li>Every interaction works without a mouse</li>
+                  <li>At least one keyboard-interactive feature</li>
+                  <li>Deployed on GitHub Pages or Vercel etc</li>
+                  <li>Code open on GitHub, frequent commits</li>
+                  <li>Gesture controls unlock higher tiers</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="pg-h3">Time tracking</h3>
+                <ul class="rule-ul">
+                  <li>Track coding time via Hackatime</li>
+                  <li>Journal/build log for art work only</li>
+                  <li>Art time capped at 30% of total</li>
+                  <li>Art time needs <code>build/journal.md</code> with screenshots &amp; timestamps</li>
+                  <li>Commit often — helps reviewers verify</li>
+                </ul>
+              </div>
+            </div>
+
+            <hr class="pg-hr">
+
+            <div class="checklist-box">
+              <h4>Pre-submit checklist</h4>
+              <div class="chk-list">
+                <button class="chk-btn" tabindex="0"><div class="chkbox">x</div>Can you open every menu with Tab and Enter?</button>
+                <button class="chk-btn" tabindex="0"><div class="chkbox">x</div>Can you close every modal with Escape?</button>
+                <button class="chk-btn" tabindex="0"><div class="chkbox">x</div>Can you submit every form by pressing Enter?</button>
+                <button class="chk-btn" tabindex="0"><div class="chkbox">x</div>Is the focused element always clearly visible?</button>
+                <button class="chk-btn" tabindex="0"><div class="chkbox">x</div>Does Tab order follow a logical sequence?</button>
+                <button class="chk-btn" tabindex="0"><div class="chkbox">x</div>Project is deployed and publicly accessible?</button>
+                <button class="chk-btn" tabindex="0"><div class="chkbox">x</div>GitHub repo is public with real commit history?</button>
+              </div>
+            </div>
+
+            <div class="code-blk">
+              <div><span class="fn">build</span>()    <span class="cm">-- at least one keyboard feature</span></div>
+              <div><span class="fn">deploy</span>()   <span class="cm">-- github pages / vercel</span></div>
+              <div><span class="fn">submit</span>()   <span class="cm">-- repo + deployed url + time log</span></div>
+              <div><span class="fn">get_paid</span>() <span class="cm">-- after review</span></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PAGE 5 : FAQ -->
+        <div class="page" id="pg-5">
+          <div class="page-inner">
+            <p class="page-tag">common questions</p>
+            <h1 class="pg-h1"><span class="c-mauve">FAQ</span></h1>
+            <p class="pg-p" style="font-size:12px;color:var(--overlay0);margin-bottom:1.5rem">Press Enter to expand.</p>
+
+            <div class="faq">
+              <div class="faq-item">
+                <button class="faq-q" aria-expanded="false">Who can participate?<div class="faq-ico">+</div></button>
+                <div class="faq-ans">!click is open to teenagers aged 18 and under anywhere in the world. You don't need to be a Hack Club member, though it helps for community support and tooling like Hackatime.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" aria-expanded="false">Does it have to be a full website?<div class="faq-ico">+</div></button>
+                <div class="faq-ans">No a tool, game, or interactive widget all qualify. The key requirement is that it's deployed publicly and has at least one interactive feature that works entirely via keyboard.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" aria-expanded="false">What counts as "keyboard-first"?<div class="faq-ico">+</div></button>
+                <div class="faq-ans">Every interactive element - menus, modals, forms, buttons must be reachable with only Tab, Enter, Escape, and arrow keys. A visible focus indicator is required.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" aria-expanded="false">Can I track time with a journal instead of Hackatime?<div class="faq-ico">+</div></button>
+                <div class="faq-ans">Only for art/design work, and it cannot exceed 30% of your total time. You must submit a build/journal.md file with timestamps and screenshots of every art session. All coding time must be tracked via Hackatime.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" aria-expanded="false">Can I build on an existing project?<div class="faq-ico">+</div></button>
+                <div class="faq-ans">Only new work counts. If you're retrofitting keyboard support onto an existing project, only the hours spent on the new accessible work count toward your total.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" aria-expanded="false">What bonus do I get for gesture support?<div class="faq-ico">+</div></button>
+                <div class="faq-ans">Projects with swipe, pinch, or touch navigation alongside full keyboard support qualify for the >5hr tier and the keyboard grant, even if total time is under 5 hours.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" aria-expanded="false">How does reward fulfillment work?<div class="faq-ico">+</div></button>
+                <div class="faq-ans">After review and approval, rewards are sent via Amazon or an equivalent grant where Amazon isn't available. All within the $5/hr rate based on your tracked time.</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PAGE 6 : SUBMIT -->
+        <div class="page" id="pg-6">
+          <div class="page-inner">
+            <p class="page-tag">ship it</p>
+            <div class="submit-hero"><span style="color:var(--peach)">!</span><span style="color:var(--mauve)">click</span></div>
+            <p class="pg-p" style="font-size:15px;max-width:460px">You built something keyboard-first. Time to ship it. Check every item before submitting.</p>
+
+            <div class="checklist-box" style="margin-top:1.5rem">
+              <h4>Before you submit</h4>
+              <ul class="submit-req">
+                <li>Project deployed publicly (GitHub Pages or Vercel or anywhere else must be live)</li>
+                <li>Code on GitHub, public repo, frequent commits</li>
+                <li>At least one keyboard-interactive feature</li>
+                <li>Hackatime project ready (or build/journal.md for art time &lt;30%)</li>
+                <li>Pre-submit checklist passed (see Rules — workspace 5)</li>
+              </ul>
+            </div>
+
+            <a href="https://forms.fillout.com/t/grAPwAo8sVus/" target="_blank" rel="noopener" class="submit-btn">
+              :submit - open form
+            </a>
+            <p style="margin-top:10px;font-size:11px;color:var(--overlay0);font-family:var(--mono)">opens in new tab · questions? ping us in hack club slack #notclick</p>
+
+          </div>
+        </div>
+
+      </div><!-- /win-body -->
+
+      <!-- STATUSLINE -->
+      <div id="win-status" aria-hidden="true">
+        <div class="wst-mode" id="wst-mode">NORMAL</div>
+        <div class="wst-item" style="margin-left:8px">
+          <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 5v5M8 11.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          keyboard-first
+        </div>
+        <div class="wst-fill"></div>
+        <div class="wst-item">utf-8</div>
+        <div class="wst-item" style="margin-left:8px;color:var(--overlay1)" id="wst-lang">markdown</div>
+        <div class="wst-item wst-pos" id="wst-pos" style="margin-left:8px">ln 1</div>
+      </div>
+
+    </div><!-- /win -->
+  </div><!-- /desktop -->
+
+  <!-- WORKSPACE TOAST -->
+  <div id="toast" class="hide" aria-live="polite" aria-atomic="true">
+    <span>switched to workspace</span> <span id="toast-ws"></span>
+  </div>
+
+  <!-- NO-MOUSE TOAST -->
+  <div id="nomouse-toast">mouse clicks don't work here please use keyboard :3</div>
+
+  <!-- ROFI LAUNCHER -->
+  <div id="rofi" role="dialog" aria-modal="true" aria-label="Page launcher">
+    <div id="rofi-box">
+      <div id="rofi-search">
+        <span id="rofi-prompt" aria-hidden="true">run</span>
+        <input id="rofi-input" type="text" placeholder="search workspaces..." aria-label="Search workspaces" autocomplete="off" spellcheck="false">
+      </div>
+      <div id="rofi-results" role="listbox">
+        <div class="rofi-item sel" data-ws="0" role="option" aria-selected="true">
+          <span class="rofi-item-icon">ws 1</span><span class="rofi-item-name">Home</span><span class="rofi-item-desc">home.md</span>
+        </div>
+        <div class="rofi-item" data-ws="1" role="option" aria-selected="false">
+          <span class="rofi-item-icon">ws 2</span><span class="rofi-item-name">Gallery</span><span class="rofi-item-desc">gallery.md</span>
+        </div>
+        <div class="rofi-item" data-ws="2" role="option" aria-selected="false">
+          <span class="rofi-item-icon">ws 3</span><span class="rofi-item-name">Examples</span><span class="rofi-item-desc">examples.md</span>
+        </div>
+        <div class="rofi-item" data-ws="3" role="option" aria-selected="false">
+          <span class="rofi-item-icon">ws 4</span><span class="rofi-item-name">Prizes</span><span class="rofi-item-desc">prizes.md</span>
+        </div>
+        <div class="rofi-item" data-ws="4" role="option" aria-selected="false">
+          <span class="rofi-item-icon">ws 5</span><span class="rofi-item-name">Rules</span><span class="rofi-item-desc">rules.md</span>
+        </div>
+        <div class="rofi-item" data-ws="5" role="option" aria-selected="false">
+          <span class="rofi-item-icon">ws 6</span><span class="rofi-item-name">FAQ</span><span class="rofi-item-desc">faq.md</span>
+        </div>
+        <div class="rofi-item" data-ws="6" role="option" aria-selected="false">
+          <span class="rofi-item-icon">ws 7</span><span class="rofi-item-name">Submit</span><span class="rofi-item-desc">submit.sh</span>
+        </div>
+      </div>
+      <div class="rofi-footer">
+        <span><kbd>↑↓</kbd> navigate</span>
+        <span><kbd>Enter</kbd> open</span>
+        <span><kbd>Esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="static/js/main.js"></script>
 </body>
 </html>
