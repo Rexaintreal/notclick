@@ -92,7 +92,41 @@ document.querySelectorAll('.faq-q').forEach(btn => {
 });
 
 
-//ROFI LAUNCHER
+//KEYBINDS MODAL
+const keybinds    = document.getElementById('keybinds');
+const helpBtn     = document.getElementById('wb-help-btn');
+
+function openKeybinds() {
+  keybinds.classList.add('open');
+  helpBtn.classList.add('active');
+  // trap focus inside modal on Esc
+  keybinds.focus();
+}
+
+function closeKeybinds() {
+  keybinds.classList.remove('open');
+  helpBtn.classList.remove('active');
+}
+
+function toggleKeybinds() {
+  keybinds.classList.contains('open') ? closeKeybinds() : openKeybinds();
+}
+
+helpBtn.addEventListener('click', toggleKeybinds);
+
+keybinds.addEventListener('keydown', e => {
+  if (e.key === 'Escape' || e.key === 'h' || e.key === 'H') {
+    e.preventDefault();
+    closeKeybinds();
+  }
+});
+
+keybinds.addEventListener('click', e => {
+  if (e.target === keybinds) closeKeybinds();
+});
+
+
+
 const rofi      = document.getElementById('rofi');
 const rofiInput = document.getElementById('rofi-input');
 let rofiSel     = 0;
@@ -201,6 +235,12 @@ document.addEventListener('keydown', e => {
     return;
   }
 
+  // pass-through when keybinds modal is open
+  if (keybinds.classList.contains('open')) {
+    if (e.key === 'Escape' || e.key === 'h' || e.key === 'H') closeKeybinds();
+    return;
+  }
+
   if (inInput) return;
 
   // volume
@@ -209,6 +249,9 @@ document.addEventListener('keydown', e => {
 
   // launcher
   if (e.key === '?') { e.preventDefault(); openRofi(); return; }
+
+  // keybinds cheatsheet
+  if (e.key === 'h' || e.key === 'H') { e.preventDefault(); openKeybinds(); return; }
 
   // workspace shortcuts 1–7
   const n = parseInt(e.key);

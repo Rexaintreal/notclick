@@ -43,6 +43,14 @@
     </div>
 
     <div class="wb-right" aria-hidden="true">
+      <!-- keybinds help button -->
+      <button class="wb-widget wb-help-btn" id="wb-help-btn" title="keybindings (H)" tabindex="-1" aria-label="Show keybindings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="6" width="20" height="13" rx="2"/>
+          <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M10 14h4"/>
+        </svg>
+        <span style="font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.5px">H</span>
+      </button>
       <!-- wallpaper cycle button -->
       <button class="wb-widget wb-bg-btn" id="wb-bg-btn" title="cycle wallpaper" tabindex="-1" aria-label="Cycle wallpaper">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -103,8 +111,8 @@
         <span class="tl-filename" id="tl-fname">home.md <span>— !click</span></span>
         <div class="tl-hints">
           <span class="tl-key">1–7</span>
-          <span class="tl-key">Tab</span>
           <span class="tl-key">?</span>
+          <span class="tl-key tl-key-help">H</span>
         </div>
       </div>
 
@@ -478,6 +486,91 @@
     </div>
   </div>
 
+  <!-- KEYBINDS MODAL -->
+  <div id="keybinds" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <div id="kb-box">
+      <div id="kb-header">
+        <div class="kb-header-left">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="6" width="20" height="13" rx="2"/>
+            <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M10 14h4"/>
+          </svg>
+          <span>Keyboard Shortcuts</span>
+        </div>
+        <div class="kb-header-right">
+          <span class="kb-esc-hint"><kbd>Esc</kbd> close</span>
+        </div>
+      </div>
+      <div id="kb-body">
+        <div class="kb-section">
+          <div class="kb-section-title">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            Workspaces
+          </div>
+          <div class="kb-grid">
+            <div class="kb-row"><span class="kb-keys"><kbd>1</kbd> – <kbd>7</kbd></span><span class="kb-desc">Switch workspace</span></div>
+            <div class="kb-row"><span class="kb-keys"><kbd>←</kbd><kbd>→</kbd></span><span class="kb-desc">Prev / next workspace</span></div>
+            <div class="kb-row"><span class="kb-keys"><kbd>Tab</kbd></span><span class="kb-desc">Focus next element</span></div>
+            <div class="kb-row"><span class="kb-keys"><kbd>Shift</kbd><kbd>Tab</kbd></span><span class="kb-desc">Focus previous element</span></div>
+          </div>
+        </div>
+        <div class="kb-section">
+          <div class="kb-section-title">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7-7 7 7"/></svg>
+            Scroll
+          </div>
+          <div class="kb-grid">
+            <div class="kb-row"><span class="kb-keys"><kbd>j</kbd></span><span class="kb-desc">Scroll down</span></div>
+            <div class="kb-row"><span class="kb-keys"><kbd>k</kbd></span><span class="kb-desc">Scroll up</span></div>
+            <div class="kb-row"><span class="kb-keys"><kbd>g</kbd></span><span class="kb-desc">Jump to top</span></div>
+            <div class="kb-row"><span class="kb-keys"><kbd>G</kbd></span><span class="kb-desc">Jump to bottom</span></div>
+            <div class="kb-row"><span class="kb-keys"><kbd>PgDn</kbd></span><span class="kb-desc">Page down</span></div>
+            <div class="kb-row"><span class="kb-keys"><kbd>PgUp</kbd></span><span class="kb-desc">Page up</span></div>
+          </div>
+        </div>
+        <div class="kb-section">
+          <div class="kb-section-title">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            Launcher
+          </div>
+          <div class="kb-grid">
+            <div class="kb-row"><span class="kb-keys"><kbd>?</kbd></span><span class="kb-desc">Open workspace launcher</span></div>
+            <div class="kb-row"><span class="kb-keys"><kbd>↑</kbd><kbd>↓</kbd></span><span class="kb-desc">Navigate results</span></div>
+            <div class="kb-row"><span class="kb-keys"><kbd>Enter</kbd></span><span class="kb-desc">Select / confirm</span></div>
+            <div class="kb-row"><span class="kb-keys"><kbd>Esc</kbd></span><span class="kb-desc">Close launcher</span></div>
+          </div>
+        </div>
+        <div class="kb-section">
+          <div class="kb-section-title">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            System
+          </div>
+          <div class="kb-grid">
+            <div class="kb-row"><span class="kb-keys"><kbd>Shift</kbd><kbd>↑</kbd></span><span class="kb-desc">Volume up +5</span></div>
+            <div class="kb-row"><span class="kb-keys"><kbd>Shift</kbd><kbd>↓</kbd></span><span class="kb-desc">Volume down −5</span></div>
+            <div class="kb-row"><span class="kb-keys"><kbd>H</kbd></span><span class="kb-desc">Toggle this cheatsheet</span></div>
+          </div>
+        </div>
+        <div class="kb-section">
+          <div class="kb-section-title">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Interactive Elements
+          </div>
+          <div class="kb-grid">
+            <div class="kb-row"><span class="kb-keys"><kbd>Enter</kbd></span><span class="kb-desc">Expand / activate</span></div>
+            <div class="kb-row"><span class="kb-keys"><kbd>Space</kbd></span><span class="kb-desc">Toggle checkbox</span></div>
+            <div class="kb-row"><span class="kb-keys"><kbd>Esc</kbd></span><span class="kb-desc">Dismiss / blur</span></div>
+          </div>
+        </div>
+
+      </div>
+      <div id="kb-footer">
+        <span class="kb-mode-badge">NORMAL</span>
+        <span>This site is fully keyboard-first — no mouse needed.</span>
+        <span class="kb-footer-hint">press <kbd>H</kbd> anytime to return here</span>
+      </div>
+    </div>
+  </div>
   <script src="static/js/main.js"></script>
 </body>
 </html>
