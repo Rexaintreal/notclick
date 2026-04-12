@@ -15,7 +15,7 @@ Most beginner web projects fall apart the moment you take the mouse away — but
 
 This website was built as the demonstration project for the [Hack Club Gap Year Fellowship](https://manifesto.hackclub.com/) second round interview, showing the !click YSWS concept in action a keyboard-first site that itself works entirely without a mouse.
 
-**Visit site at:** `addinglinksoon`
+**Visit site at:** https://rexaintreal.github.io/notclick/
 
 ---
 
