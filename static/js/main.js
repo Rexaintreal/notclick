@@ -30,7 +30,7 @@ function switchWs(n, silent) {
   });
 
   document.getElementById('wb-app').textContent        = meta.name;
-  document.getElementById('tl-fname').innerHTML        = meta.name + ' <span>— !click</span>';
+  document.getElementById('tl-fname').textContent       = meta.name;
   document.getElementById('wst-lang').textContent      = meta.lang;
   document.getElementById('win-body').scrollTop        = 0;
   updatePos();
@@ -253,6 +253,9 @@ document.addEventListener('keydown', e => {
   // keybinds cheatsheet
   if (e.key === 'h' || e.key === 'H') { e.preventDefault(); openKeybinds(); return; }
 
+  // fullscreen toggle
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); isFullscreen() ? exitFullscreen() : enterFullscreen(); return; }
+
   // wallpaper cycle
   if (e.key === 'w' || e.key === 'W') {
     e.preventDefault();
@@ -303,19 +306,42 @@ document.getElementById('win-body').addEventListener('scroll', updatePos);
 
 
 //BATTERY
-if ('getBattery' in navigator) {
-  navigator.getBattery().then(b => {
+(async () => {
+  const widget = document.getElementById('wb-bat-widget');
+
+  // Brave/Firefox/Safari block or spoof getBattery hide widget if unavailable
+  if (!('getBattery' in navigator)) {
+    widget.style.display = 'none';
+    return;
+  }
+
+  try {
+    const b = await navigator.getBattery();
+
     function updateBat() {
       const pct = Math.round(b.level * 100);
-      const el  = document.getElementById('wb-bat-pct');
+      if (b.level === 1 && b.charging === true && pct === 100) {
+        setTimeout(() => {
+          if (b.level === 1 && b.charging === true) {
+            widget.style.display = 'none';
+          }
+        }, 2000);
+        return;
+      }
+
+      const el = document.getElementById('wb-bat-pct');
       el.textContent = pct;
       el.style.color = pct < 20 ? 'var(--red)' : pct < 40 ? 'var(--yellow)' : 'var(--green)';
     }
+
     updateBat();
     b.addEventListener('levelchange',    updateBat);
     b.addEventListener('chargingchange', updateBat);
-  });
-}
+
+  } catch {
+    widget.style.display = 'none';
+  }
+})();
 
 
 //CLOCK
@@ -360,20 +386,82 @@ document.getElementById('wb-bg-btn').addEventListener('click', () => {
 });
 
 
-//no mouse interaction
 const nmToast = document.getElementById('nomouse-toast');
 let nmTimer   = null;
 
-document.addEventListener('click', e => {
-  if (e.detail === 0) return;   // keyboard-triggered click — allow it
-  e.preventDefault();
-  e.stopPropagation();
-
+function showNmToast() {
   nmToast.classList.add('show');
   clearTimeout(nmTimer);
   nmTimer = setTimeout(() => nmToast.classList.remove('show'), 1800);
+}
+
+document.addEventListener('click', e => {
+  if (e.detail === 0) return;
+  e.preventDefault();
+  e.stopPropagation();
+  showNmToast();
 }, true);
 
+document.addEventListener('contextmenu', e => {
+  e.preventDefault();
+  e.stopPropagation();
+  showNmToast();
+}, true);
+
+document.addEventListener('auxclick', e => {
+  e.preventDefault();
+  e.stopPropagation();
+  showNmToast();
+}, true);
+
+document.addEventListener('mousedown', e => {
+  e.preventDefault();
+  e.stopPropagation();
+}, true);
+
+document.addEventListener('mouseup',  e => { e.preventDefault(); e.stopPropagation(); }, true);
+document.addEventListener('dblclick', e => { e.preventDefault(); e.stopPropagation(); showNmToast(); }, true);
+
+
+//FULLSCREEN
+function enterFullscreen() {
+  const el = document.documentElement;
+  if (el.requestFullscreen)             el.requestFullscreen();
+  else if (el.webkitRequestFullscreen)  el.webkitRequestFullscreen(); // Safari
+  else if (el.mozRequestFullScreen)     el.mozRequestFullScreen();    // old FF
+}
+
+function exitFullscreen() {
+  if (document.exitFullscreen)            document.exitFullscreen();
+  else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+  else if (document.mozCancelFullScreen)  document.mozCancelFullScreen();
+}
+
+function isFullscreen() {
+  return !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement);
+}
+
+const fsHint = document.getElementById('fs-hint');
+
+function updateFsHint() {
+  if (isFullscreen()) {
+    fsHint.classList.remove('show');
+  }
+}
+
+document.addEventListener('fullscreenchange',       updateFsHint);
+document.addEventListener('webkitfullscreenchange', updateFsHint);
+document.addEventListener('mozfullscreenchange',    updateFsHint);
+
+let fsRequested = false;
+function requestFsOnce() {
+  if (fsRequested) return;
+  fsRequested = true;
+  if (!isFullscreen()) enterFullscreen();
+  document.removeEventListener('keydown', requestFsOnce, true);
+}
+document.addEventListener('keydown', requestFsOnce, true);
+fsHint.classList.add('show');
 
 //init
 switchWs(0, true);
