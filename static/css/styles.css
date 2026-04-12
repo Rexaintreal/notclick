@@ -117,11 +117,12 @@ body {
   flex: 1;
 }
 
-.wb-arch {
-  width: 22px;
-  height: 22px;
+.wb-logo {
+  height: 26px;
+  width: auto;
   flex-shrink: 0;
-  opacity: .75;
+  mix-blend-mode: screen;
+  filter: brightness(1.1);
 }
 
 .wb-workspaces {
@@ -1405,7 +1406,6 @@ hr.pg-hr {
   color: var(--subtext0);
 }
 
-/*H button in waybar*/
 .wb-help-btn {
   cursor: pointer;
 }
@@ -1420,7 +1420,6 @@ hr.pg-hr {
   background: rgba(198, 160, 246, .1);
 }
 
-/*H hint in titlebar*/
 .tl-key-help {
   background: rgba(198, 160, 246, .12) !important;
   border-color: rgba(198, 160, 246, .3) !important;
@@ -1543,4 +1542,21 @@ hr.pg-hr {
   object-position: center;
   display: block;
   border-radius: 0;
+}
+
+.wb-logo {
+  height: 28px;
+  width: auto;
+  flex-shrink: 0;
+  mix-blend-mode: screen;
+  filter: brightness(1.1);
+}
+
+.home-logo-img {
+  display: block;
+  height: 90px;
+  width: auto;
+  margin: 4px 0 20px 0;
+  mix-blend-mode: screen;
+  filter: brightness(1.1);
 }

@@ -9,22 +9,16 @@
   <link rel="stylesheet" href="static/css/styles.css">
 </head>
 <body>
-
   <!-- WALLPAPER BACKGROUND -->
   <div id="bg">
     <div class="bg-layer" id="bg-a"></div>
     <div class="bg-layer" id="bg-b"></div>
     <div class="bg-overlay"></div>
   </div>
-
   <!-- WAYBAR -->
   <div id="waybar" role="banner" aria-label="System bar">
-
     <div class="wb-left">
-      <svg class="wb-arch" viewBox="0 0 24 24" fill="none" aria-label="Arch Linux">
-        <path d="M12 2L4 20h2.4l2-4.5h7.2l2 4.5H20L12 2zm0 4.8l2.7 6.1H9.3L12 6.8z" fill="#1793d1"/>
-      </svg>
-
+      <img src="static/assets/images/left-flag.png" class="wb-logo" alt="Hack Club">
       <div class="wb-workspaces" role="tablist" aria-label="Workspaces">
         <button class="ws-btn active" data-ws="0" role="tab" aria-selected="true"  aria-label="Workspace 1: Home" tabindex="0">1</button>
         <button class="ws-btn" data-ws="1" role="tab" aria-selected="false" aria-label="Workspace 2: Gallery" tabindex="-1">2</button>
@@ -35,13 +29,11 @@
         <button class="ws-btn" data-ws="6" role="tab" aria-selected="false" aria-label="Workspace 7: Submit" tabindex="-1">7</button>
       </div>
     </div>
-
     <div class="wb-center" aria-hidden="true">
       <span class="wb-title"><span class="bang">!</span><span class="word">click</span></span>
       <span class="wb-sep">—</span>
       <span class="wb-app-name" id="wb-app">home.md</span>
     </div>
-
     <div class="wb-right" aria-hidden="true">
       <!-- keybinds help button -->
       <button class="wb-widget wb-help-btn" id="wb-help-btn" title="keybindings (H)" tabindex="-1" aria-label="Show keybindings">
@@ -89,13 +81,10 @@
       <!-- clock -->
       <div class="wb-clock" id="wb-clock">00:00</div>
     </div>
-
   </div>
-
   <!-- DESKTOP -->
   <div id="desktop">
     <div id="win" role="main">
-
       <!-- TITLEBAR -->
       <div id="titlebar" aria-hidden="true">
         <div class="tl-traffic">
@@ -115,15 +104,13 @@
           <span class="tl-key tl-key-help">H</span>
         </div>
       </div>
-
       <!-- PAGES -->
       <div id="win-body" tabindex="-1">
-
         <!-- PAGE 0 : HOME -->
         <div class="page active" id="pg-0">
           <div class="page-inner">
             <p class="page-tag">ysws · hack club</p>
-            <h1 class="pg-h1"><span class="c-peach">!</span><span class="c-mauve">click</span></h1>
+            <img src="static/assets/images/logo.png" alt="!click" class="home-logo-img">
             <p class="pg-p" style="font-size:16px;max-width:520px">Build websites that work <b>without a mouse.</b> Ship something real, earn real rewards, and learn what accessible development actually feels like.</p>
             <div class="bl"></div>
             <div class="key-row">
@@ -172,7 +159,6 @@
             <h1 class="pg-h1"><span class="c-blue">Gallery</span></h1>
             <p class="pg-p">Projects submitted by !click participants. Every one works entirely without a mouse.</p>
             <div class="gallery">
-
               <a href="https://github.com/Rexaintreal/notclick" target="_blank" rel="noopener" class="proj" tabindex="0">
                 <div class="proj-img" style="background:#111118">
                   <img class="proj-screenshot" src="static/assets/screenshots/notclick.png" alt="notclick">
@@ -183,7 +169,6 @@
                   <div class="proj-tags"><span class="ptag ptag-k">keyboard</span><span class="ptag">util</span></div>
                 </div>
               </a>
-
               <div class="proj placeholder">
                 <div class="proj-img" style="background:var(--surface0);opacity:.5"></div>
                 <div class="proj-info">
@@ -201,7 +186,6 @@
             <h1 class="pg-h1"><span class="c-blue">Examples</span></h1>
             <p class="pg-p">Real keyboard-first websites that show what's possible every one works entirely without a mouse.</p>
             <div class="gallery">
-
               <a href="https://monkeytype.com" target="_blank" rel="noopener" class="proj" tabindex="0">
                 <div class="proj-img" style="background:#111118">
                   <img class="proj-screenshot" src="static/assets/screenshots/monkeytype.png" alt="Monkeytype">
@@ -212,7 +196,6 @@
                   <div class="proj-tags"><span class="ptag ptag-k">keyboard</span><span class="ptag">util</span></div>
                 </div>
               </a>
-
               <a href="https://vim-adventures.com" target="_blank" rel="noopener" class="proj" tabindex="0">
                 <div class="proj-img" style="background:#0d1a0f">
                   <img class="proj-screenshot" src="static/assets/screenshots/vim-adventures.png" alt="Vim Adventures">
@@ -223,7 +206,6 @@
                   <div class="proj-tags"><span class="ptag ptag-k">keyboard</span><span class="ptag">game</span></div>
                 </div>
               </a>
-
               <a href="https://play2048.co" target="_blank" rel="noopener" class="proj" tabindex="0">
                 <div class="proj-img" style="background:#1a140a">
                   <img class="proj-screenshot" src="static/assets/screenshots/2048.png" alt="2048">
@@ -234,7 +216,6 @@
                   <div class="proj-tags"><span class="ptag ptag-k">keyboard</span><span class="ptag ptag-g">gesture</span></div>
                 </div>
               </a>
-
               <a href="https://typeracer.com" target="_blank" rel="noopener" class="proj" tabindex="0">
                 <div class="proj-img" style="background:#0f101a">
                   <img class="proj-screenshot" src="static/assets/screenshots/typeracer.png" alt="TypeRacer">
@@ -245,7 +226,6 @@
                   <div class="proj-tags"><span class="ptag ptag-k">keyboard</span><span class="ptag">game</span></div>
                 </div>
               </a>
-
               <a href="https://keybr.com" target="_blank" rel="noopener" class="proj" tabindex="0">
                 <div class="proj-img" style="background:#0e1219">
                   <img class="proj-screenshot" src="static/assets/screenshots/keybr.png" alt="Keybr">
@@ -256,7 +236,6 @@
                   <div class="proj-tags"><span class="ptag ptag-k">keyboard</span><span class="ptag">util</span></div>
                 </div>
               </a>
-
               <a href="https://excalidraw.com" target="_blank" rel="noopener" class="proj" tabindex="0">
                 <div class="proj-img" style="background:#12100f">
                   <img class="proj-screenshot" src="static/assets/screenshots/excalidraw.png" alt="Excalidraw">
@@ -267,23 +246,19 @@
                   <div class="proj-tags"><span class="ptag ptag-k">keyboard</span><span class="ptag">art</span></div>
                 </div>
               </a>
-
             </div>
             <p class="pg-p" style="font-size:12px;color:var(--overlay0);margin-top:.5rem">
               Want your project in the gallery? <a href="#" id="examples-submit-link">submit yours →</a>
             </p>
           </div>
         </div>
-
         <!-- PAGE 3 : PRIZES -->
         <div class="page" id="pg-3">
           <div class="page-inner">
             <p class="page-tag">reward tiers</p>
             <h1 class="pg-h1">What you <span class="c-mauve">earn</span></h1>
             <p class="pg-p">Rewards via Ecommerce (ex. Amazon delivery) or equivalent grant.</p>
-
             <div class="prize-cards-grid">
-
               <div class="prize-card">
                 <div class="prize-card-img">
                   <img src="static/assets/prizes/keycap-stickers.png" alt="Keycap stickers and puller" class="prize-card-photo">
@@ -295,7 +270,6 @@
                   <div class="prize-card-name">keycap puller</div>
                 </div>
               </div>
-
               <div class="prize-card">
                 <div class="prize-card-img">
                   <img src="static/assets/prizes/keyboard-cover.png" alt="Keyboard cover and cleaning kit" class="prize-card-photo">
@@ -307,7 +281,6 @@
                   <div class="prize-card-name">cleaning kit</div>
                 </div>
               </div>
-
               <div class="prize-card prize-card-top">
                 <div class="prize-card-img">
                   <img src="static/assets/prizes/keyboard-grant.png" alt="Keyboard grant" class="prize-card-photo">
@@ -319,9 +292,8 @@
                 </div>
               </div>
             </div>
-
             <div class="section" style="margin-top:1.5rem">
-              <h2 class="pg-h2">#Reward Rates</h2>
+              <h2 class="pg-h2"># budget</h2>
               <p class="pg-p">
                 The rewards are based on the $5 per hour rate spent coding on shipped projects.
                 Time tracked via <span class="hl-green">Hackatime</span>.
@@ -329,10 +301,8 @@
                 Art time must be documented in a <code>build/journal.md</code> file with screenshots and timestamps.
               </p>
             </div>
-
           </div>
         </div>
-
         <!-- PAGE 4 : RULES -->
         <div class="page" id="pg-4">
           <div class="page-inner">
@@ -362,9 +332,7 @@
                 </ul>
               </div>
             </div>
-
             <hr class="pg-hr">
-
             <div class="checklist-box">
               <h4>Pre-submit checklist</h4>
               <div class="chk-list">
@@ -377,7 +345,6 @@
                 <button class="chk-btn" tabindex="0"><div class="chkbox">x</div>GitHub repo is public with real commit history?</button>
               </div>
             </div>
-
             <div class="code-blk">
               <div><span class="fn">build</span>()    <span class="cm">-- at least one keyboard feature</span></div>
               <div><span class="fn">deploy</span>()   <span class="cm">-- github pages / vercel</span></div>
@@ -387,7 +354,6 @@
 
           </div>
         </div>
-
         <!-- PAGE 5 : FAQ -->
         <div class="page" id="pg-5">
           <div class="page-inner">
@@ -428,14 +394,12 @@
 
           </div>
         </div>
-
         <!-- PAGE 6 : SUBMIT -->
         <div class="page" id="pg-6">
           <div class="page-inner">
             <p class="page-tag">ship it</p>
             <div class="submit-hero"><span style="color:var(--peach)">!</span><span style="color:var(--mauve)">click</span></div>
             <p class="pg-p" style="font-size:15px;max-width:460px">You built something keyboard-first. Time to ship it. Check every item before submitting.</p>
-
             <div class="checklist-box" style="margin-top:1.5rem">
               <h4>Before you submit</h4>
               <ul class="submit-req">
@@ -446,18 +410,13 @@
                 <li>Pre-submit checklist passed (see Rules — workspace 5)</li>
               </ul>
             </div>
-
             <a href="https://forms.fillout.com/t/grAPwAo8sVus/" target="_blank" rel="noopener" class="submit-btn">
               :submit - open form
             </a>
             <p style="margin-top:10px;font-size:11px;color:var(--overlay0);font-family:var(--mono)">opens in new tab · questions? ping us in hack club slack #notclick</p>
-
           </div>
         </div>
-
-      </div><!-- /win-body -->
-
-      <!-- STATUSLINE -->
+      </div>
       <div id="win-status" aria-hidden="true">
         <div class="wst-mode" id="wst-mode">NORMAL</div>
         <div class="wst-item" style="margin-left:8px">
@@ -475,16 +434,12 @@
 
     </div><!-- /win -->
   </div><!-- /desktop -->
-
   <!-- WORKSPACE TOAST -->
   <div id="toast" class="hide" aria-live="polite" aria-atomic="true">
     <span>switched to workspace</span> <span id="toast-ws"></span>
   </div>
-
   <!-- NO-MOUSE TOAST -->
   <div id="nomouse-toast">mouse clicks don't work here please use keyboard :3</div>
-
-  <!-- ROFI LAUNCHER -->
   <div id="rofi" role="dialog" aria-modal="true" aria-label="Page launcher">
     <div id="rofi-box">
       <div id="rofi-search">
@@ -521,8 +476,6 @@
       </div>
     </div>
   </div>
-
-  <!-- KEYBINDS MODAL -->
   <div id="keybinds" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
     <div id="kb-box">
       <div id="kb-header">
