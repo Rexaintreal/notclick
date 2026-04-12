@@ -253,6 +253,13 @@ document.addEventListener('keydown', e => {
   // keybinds cheatsheet
   if (e.key === 'h' || e.key === 'H') { e.preventDefault(); openKeybinds(); return; }
 
+  // wallpaper cycle
+  if (e.key === 'w' || e.key === 'W') {
+    e.preventDefault();
+    document.getElementById('wb-bg-btn').click();
+    return;
+  }
+
   // workspace shortcuts 1–7
   const n = parseInt(e.key);
   if (n >= 1 && n <= 7) {
@@ -346,21 +353,10 @@ function applyWallpaper(idx) {
 // start with first wallpaper instantly
 applyWallpaper(0);
 
-// auto-cycle every 12 seconds
-const wallpaperInterval = setInterval(() => {
-  bgIndex = (bgIndex + 1) % WALLPAPERS.length;
-  applyWallpaper(bgIndex);
-}, 12000);
-
 // manual cycle via waybar button
 document.getElementById('wb-bg-btn').addEventListener('click', () => {
   bgIndex = (bgIndex + 1) % WALLPAPERS.length;
   applyWallpaper(bgIndex);
-  clearInterval(wallpaperInterval);
-  setInterval(() => {
-    bgIndex = (bgIndex + 1) % WALLPAPERS.length;
-    applyWallpaper(bgIndex);
-  }, 12000);
 });
 
 
@@ -369,9 +365,7 @@ const nmToast = document.getElementById('nomouse-toast');
 let nmTimer   = null;
 
 document.addEventListener('click', e => {
-  if (e.detail === 0) return;
-  const tag = e.target.tagName;
-  if (tag === 'BUTTON' || tag === 'INPUT' || tag === 'A' || tag === 'LABEL') return;
+  if (e.detail === 0) return;   // keyboard-triggered click — allow it
   e.preventDefault();
   e.stopPropagation();
 

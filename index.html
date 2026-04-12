@@ -133,6 +133,8 @@
               <div class="key-pill"><kbd>1–7</kbd> workspace</div>
               <div class="key-pill"><kbd>j / k</kbd> scroll</div>
               <div class="key-pill"><kbd>?</kbd> launcher</div>
+              <div class="key-pill"><kbd>H</kbd> keybinds</div>
+              <div class="key-pill"><kbd>w</kbd> wallpaper</div>
             </div>
             <hr class="pg-hr">
             <div class="stat-row">
@@ -169,8 +171,19 @@
             <p class="page-tag">submitted projects</p>
             <h1 class="pg-h1"><span class="c-blue">Gallery</span></h1>
             <p class="pg-p">Projects submitted by !click participants. Every one works entirely without a mouse.</p>
-            <p class="dim">No projects yet — yours could be first :3</p>
             <div class="gallery">
+
+              <a href="https://github.com/Rexaintreal/notclick" target="_blank" rel="noopener" class="proj" tabindex="0">
+                <div class="proj-img" style="background:#111118">
+                  <img class="proj-screenshot" src="static/assets/screenshots/notclick.png" alt="notclick">
+                </div>
+                <div class="proj-info">
+                  <div class="proj-name">notclick</div>
+                  <div class="proj-meta">github.com/Rexaintreal/notclick · keyboard-first</div>
+                  <div class="proj-tags"><span class="ptag ptag-k">keyboard</span><span class="ptag">util</span></div>
+                </div>
+              </a>
+
               <div class="proj placeholder">
                 <div class="proj-img" style="background:var(--surface0);opacity:.5"></div>
                 <div class="proj-info">
@@ -269,23 +282,46 @@
             <h1 class="pg-h1">What you <span class="c-mauve">earn</span></h1>
             <p class="pg-p">Rewards via Ecommerce (ex. Amazon delivery) or equivalent grant.</p>
 
-            <div class="section">
-              <div class="prize-row">
-                <span class="prize-tier">2–3 hrs</span>
-                <span class="prize-item">keycap stickers + keycap puller</span>
+            <div class="prize-cards-grid">
+
+              <div class="prize-card">
+                <div class="prize-card-img">
+                  <img src="static/assets/prizes/keycap-stickers.png" alt="Keycap stickers and puller" class="prize-card-photo">
+                </div>
+                <div class="prize-card-body">
+                  <div class="prize-card-tier">2–3 hrs</div>
+                  <div class="prize-card-name">keycap stickers</div>
+                  <div class="prize-card-plus">+</div>
+                  <div class="prize-card-name">keycap puller</div>
+                </div>
               </div>
-              <div class="prize-row">
-                <span class="prize-tier hl-green">3–5 hrs</span>
-                <span class="prize-item">keyboard cover + cleaning kit</span>
+
+              <div class="prize-card">
+                <div class="prize-card-img">
+                  <img src="static/assets/prizes/keyboard-cover.png" alt="Keyboard cover and cleaning kit" class="prize-card-photo">
+                </div>
+                <div class="prize-card-body">
+                  <div class="prize-card-tier" style="color:var(--green)">3–5 hrs</div>
+                  <div class="prize-card-name">keyboard cover</div>
+                  <div class="prize-card-plus">+</div>
+                  <div class="prize-card-name">cleaning kit</div>
+                </div>
               </div>
-              <div class="prize-row">
-                <span class="prize-tier h1-mauve">&gt;5 hrs &nbsp;<span style="color:var(--overlay0);font-weight:400">or</span>&nbsp; Gestures (Optional)</span>
-                <span class="prize-item">keyboard grant</span>
+
+              <div class="prize-card prize-card-top">
+                <div class="prize-card-img">
+                  <img src="static/assets/prizes/keyboard-grant.png" alt="Keyboard grant" class="prize-card-photo">
+                </div>
+                <div class="prize-card-body">
+                  <div class="prize-card-tier" style="color:var(--mauve)">&gt;5 hrs <span style="color:var(--overlay0);font-size:11px;font-weight:400">or</span> Gestures</div>
+                  <div class="prize-card-name" style="color:var(--mauve)">keyboard grant</div>
+                  <div class="prize-card-badge">top tier &#9733;</div>
+                </div>
               </div>
             </div>
 
-            <div class="section">
-              <h2 class="pg-h2"># budget</h2>
+            <div class="section" style="margin-top:1.5rem">
+              <h2 class="pg-h2">#Reward Rates</h2>
               <p class="pg-p">
                 The rewards are based on the $5 per hour rate spent coding on shipped projects.
                 Time tracked via <span class="hl-green">Hackatime</span>.
@@ -548,6 +584,7 @@
           <div class="kb-grid">
             <div class="kb-row"><span class="kb-keys"><kbd>Shift</kbd><kbd>↑</kbd></span><span class="kb-desc">Volume up +5</span></div>
             <div class="kb-row"><span class="kb-keys"><kbd>Shift</kbd><kbd>↓</kbd></span><span class="kb-desc">Volume down −5</span></div>
+            <div class="kb-row"><span class="kb-keys"><kbd>w</kbd></span><span class="kb-desc">Cycle wallpaper</span></div>
             <div class="kb-row"><span class="kb-keys"><kbd>H</kbd></span><span class="kb-desc">Toggle this cheatsheet</span></div>
           </div>
         </div>
@@ -563,7 +600,7 @@
           </div>
         </div>
 
-      </div>
+      </div><!-- /kb-body -->
       <div id="kb-footer">
         <span class="kb-mode-badge">NORMAL</span>
         <span>This site is fully keyboard-first — no mouse needed.</span>
